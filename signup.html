@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up</title>
+
+<style>
+
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,white,white);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.signup-container{
+    background:white;
+    padding:30px;
+    width:340px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+
+button{
+    width:100%;
+    padding:12px;
+    background:#0b3d91;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#072c6b;
+}
+
+.error{
+    font-size:14px;
+    color:red;
+}
+
+a{
+    text-decoration:none;
+    color:#0b3d91;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <h2>Create Account</h2>
+
+    <form id="signupForm">
+
+        <input type="text" id="name" placeholder="Username" required>
+
+        <input type="email" id="email" placeholder="Email" required>
+
+        <input type="password" id="password" placeholder="Password" required>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+        <p id="message" class="error"></p>
+
+        <button type="submit">Sign Up</button>
+
+        <p>Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </form>
+</div>
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let message = document.getElementById("message");
+
+    if(name === "" || email === "" || password === "" || confirmPassword === ""){
+        message.textContent = "Please fill all fields.";
+        return;
+    }
+
+    if(password.length < 6){
+        message.textContent = "Password must be at least 6 characters.";
+        return;
+    }
+
+    if(password !== confirmPassword){
+        message.textContent = "Passwords do not match.";
+        return;
+    }
+
+    message.style.color = "green";
+    message.textContent = "Account created successfully! (Demo)";
+});
+
+</script>
+
+</body>
+</html>

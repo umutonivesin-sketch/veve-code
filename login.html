@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,white,white);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.login-container{
+    background:white;
+    padding:30px;
+    width:320px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+h2{
+    margin-bottom:20px;
+}
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#0b3d91;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#072c6b;
+}
+.error{
+    color:red;
+    font-size:14px;
+}
+a{
+    text-decoration:none;
+    color:#0b3d91;
+}
+</style>
+</head>
+<body>
+<div class="login-container">
+    <h2> Login form</h2>
+    <form id="loginForm">
+        <input type="Username"id="Username"placeholder="Username"required>
+
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <p class="error" id="errorMsg"></p>
+
+        <button type="submit">Login</button>
+
+        <p>Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+
+    </form>
+
+</div>
+
+
+</body>
+</html>
